@@ -14,4 +14,6 @@ jobs:
           for i in $(seq 1 15); do curl -fsS http://localhost:8080/ >/dev/null && break; sleep 2; done
           curl -fsS http://localhost:8080/ | grep -q "Syria Tourist Guide"
           curl -fsS http://localhost:8080/data.json | python3 -c "import json,sys; assert len(json.load(sys.stdin))==6"
+          curl -fsS http://localhost:8080/governorates.json | python3 -c "import json,sys; assert len(json.load(sys.stdin))==14"
+          curl -fsS http://localhost:8080/manifest.webmanifest | grep -q standalone
       - run: docker compose down

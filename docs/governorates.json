@@ -1,0 +1,458 @@
+[
+ {
+  "id": "damascus",
+  "en": "Damascus",
+  "ar": "محافظة دمشق",
+  "capital_en": "Damascus",
+  "capital_ar": "دمشق",
+  "summary_en": "Damascus Governorate is completely surrounded by Rif Dimashq Governorate and consists of the capital city of Damascus. Situated on a plateau sheltered by the Anti-Lebanon mountains, it features urban land as well as Mount Qasioun overlooking the city.",
+  "summary_ar": "تحيط بمحافظة دمشق محافظة ريف دمشق بالكامل وتتكون من العاصمة دمشق. تقع المحافظة على هضبة تحميها جبال لبنان الشرقية ويطل عليها جبل قاسيون.",
+  "places": [
+   {
+    "en": "Mount Qasioun",
+    "ar": "جبل قاسيون",
+    "note_en": "Mount Qasioun overlooks the city of Damascus and occupies the non-urban portion of the governorate.",
+    "note_ar": "يطل جبل قاسيون على مدينة دمشق ويحتل الجزء غير الحضري من المحافظة."
+   },
+   {
+    "en": "Ghouta",
+    "ar": "الغوطة",
+    "note_en": "Ghouta is an irrigated farmland surrounding Damascus where vegetables, cereals, and fruits are cultivated.",
+    "note_ar": "الغوطة هي أرض زراعية مروية تحيط بدمشق وتُزرع فيها الخضراوات والحبوب والفواكه."
+   },
+   {
+    "en": "Barada River",
+    "ar": "نهر بردى",
+    "note_en": "The Barada River originates from mountain streams fed by melting snow and supplies water to Damascus.",
+    "note_ar": "ينبع نهر بردى من جداول جبلية تتغذى على ذوبان الثلوج ويزود دمشق بالمياه."
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/Damascus_Governorate"
+ },
+ {
+  "id": "rif-dimashq",
+  "en": "Rif Dimashq",
+  "ar": "محافظة ريف دمشق",
+  "capital_en": "Damascus",
+  "capital_ar": "دمشق",
+  "summary_en": "Rif Dimashq Governorate is situated in southwestern Syria and completely surrounds the capital city of Damascus. It was a major site of fighting during the Syrian civil war.",
+  "summary_ar": "تقع محافظة ريف دمشق في الجزء الجنوبي الغربي من سوريا وتحيط بالكامل بمدينة دمشق العاصمة. وكانت موقعاً رئيسياً للقتال خلال الحرب الأهلية السورية.",
+  "places": [
+   {
+    "en": "Maaloula",
+    "ar": "معلولا",
+    "note_en": "A subdistrict located within the Al-Qutayfah District.",
+    "note_ar": "ناحية تقع ضمن منطقة القطيفة."
+   },
+   {
+    "en": "Saidnaya",
+    "ar": "صيدنايا",
+    "note_en": "A subdistrict located within the Al-Tall District.",
+    "note_ar": "ناحية تقع ضمن منطقة التل."
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/Rif_Dimashq_Governorate"
+ },
+ {
+  "id": "aleppo",
+  "en": "Aleppo",
+  "ar": "محافظة حلب",
+  "capital_en": "Aleppo",
+  "capital_ar": "حلب",
+  "summary_en": "Aleppo Governorate is the most populous governorate in Syria, situated on a plateau in the northwestern region. Historically, it was ruled by several empires including the Romans, Hamdanids, Mamluks, and Ottomans.",
+  "summary_ar": "محافظة حلب هي الأكثر سكاناً في سوريا وتقع على هضبة في المنطقة الشمالية الغربية. خضعت المنطقة تاريخياً لحكم عدة إمبراطوريات مثل الرومان والحمدانيين والمماليك والعثمانيين.",
+  "places": [
+   {
+    "en": "Aleppo",
+    "ar": "حلب",
+    "note_en": "It is the capital city of the governorate.",
+    "note_ar": "هي المدينة العاصمة للمحافظة."
+   },
+   {
+    "en": "Sabkhat al-Jabbul",
+    "ar": "سبخة الجبول",
+    "note_en": "It is a Ramsar salt lake located 40 kilometres southeast of Aleppo.",
+    "note_ar": "هي بحيرة ملحية تابعة لاشتراطات رامسار تقع على بعد 40 كيلومتراً جنوب شرق حلب."
+   },
+   {
+    "en": "Cyrrhus",
+    "ar": "قورش (النبي هوري)",
+    "note_en": "It was the center of the Cyrrhestica region during Classical antiquity.",
+    "note_ar": "كانت مركز منطقة سيرستيكا خلال العصور الكلاسيكية القديمة."
+   },
+   {
+    "en": "Qinnasrin",
+    "ar": "قنسرين",
+    "note_en": "It was the center of the Chalcidice region in Classical antiquity.",
+    "note_ar": "كانت مركز منطقة خالكيديك في العصور الكلاسيكية القديمة."
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/Aleppo_Governorate"
+ },
+ {
+  "id": "homs",
+  "en": "Homs",
+  "ar": "محافظة حمص",
+  "capital_en": "Homs",
+  "capital_ar": "حمص",
+  "summary_en": "Homs Governorate is situated in central Syria and is geographically the largest governorate in the country. Historically, it formed part of Ottoman Syria when it was known as the Sanjak of Homs.",
+  "summary_ar": "تقع محافظة حمص في وسط سوريا وتعتبر أكبر محافظة في البلاد من حيث المساحة. تاريخياً، كانت جزءاً من سوريا العثمانية حيث كانت تُعرف باسم سنجق حمص.",
+  "places": [
+   {
+    "en": "Citadel of Homs",
+    "ar": "قلعة حمص",
+    "note_en": "The site contains the remains of the Citadel of Homs.",
+    "note_ar": "يحتوي الموقع على بقايا قلعة حمص."
+   },
+   {
+    "en": "Homs",
+    "ar": "حمص",
+    "note_en": "Homs serves as the capital city of the Homs Governorate.",
+    "note_ar": "تعتبر حمص العاصمة الإدارية لمحافظة حمص."
+   },
+   {
+    "en": "Palmyra",
+    "ar": "تدمر",
+    "note_en": "Palmyra is one of the administrative districts and subdistricts in Homs Governorate.",
+    "note_ar": "تدمر هي إحدى المناطق والنواحي الإدارية في محافظة حمص."
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/Homs_Governorate"
+ },
+ {
+  "id": "hama",
+  "en": "Hama",
+  "ar": "محافظة حماة",
+  "capital_en": "Hama",
+  "capital_ar": "حماة",
+  "summary_en": "Hama Governorate is situated in western-central Syria and is the only governorate excluding Damascus with no foreign land borders. Its terrain includes the Syrian Coastal Mountain Range, the Ghab Plain along the Orontes river, and eastern desert regions.",
+  "summary_ar": "تقع محافظة حماة في وسط غرب سوريا، وهي المحافظة الوحيدة باستثناء دمشق التي ليس لها حدود برية مع أي دولة أجنبية. تتنوع جغرافيتها بين سلسلة جبال الساحل السوري وسهل الغاب على طول نهر العاصي والمناطق الصحراوية الشرقية.",
+  "places": [
+   {
+    "en": "Apamea",
+    "ar": "أفاميا",
+    "note_en": "Apamea is an ancient Graeco-Roman city located in the governorate.",
+    "note_ar": "أفاميا هي مدينة إغريقية رومانية قديمة تقع في المحافظة."
+   },
+   {
+    "en": "Masyaf Castle",
+    "ar": "قلعة مصياف",
+    "note_en": "Masyaf Castle is a medieval castle located in Hama Governorate.",
+    "note_ar": "قلعة مصياف هي قلعة يعود تاريخها إلى العصور الوسطى وتوجد في محافظة حماة."
+   },
+   {
+    "en": "Ghab Plain",
+    "ar": "سهل الغاب",
+    "note_en": "A plain lying east of the coastal mountains through which the Orontes river flows.",
+    "note_ar": "سهل يقع شرق الجبال الساحلية ويمر عبره نهر العاصي."
+   },
+   {
+    "en": "Shmemis",
+    "ar": "شميميس",
+    "note_en": "Shmemis is an Ayyubid castle situated in the governorate.",
+    "note_ar": "شميميس هي قلعة أيوبية تقع في المحافظة."
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/Hama_Governorate"
+ },
+ {
+  "id": "latakia",
+  "en": "Latakia",
+  "ar": "محافظة اللاذقية",
+  "capital_en": "Latakia",
+  "capital_ar": "اللاذقية",
+  "summary_en": "Latakia Governorate is located in northwestern Syria along the Mediterranean Sea. Its geography consists of coastal plains in the west and the Syrian Coastal Mountain Range in the east.",
+  "summary_ar": "تقع محافظة اللاذقية في شمال غرب سوريا على البحر الأبيض المتوسط. وتتكون جغرافيتها من سهول ساحلية في الغرب وسلسلة الجبال الساحلية السورية في الشرق.",
+  "places": [
+   {
+    "en": "Citadel of Salah Ed-Din",
+    "ar": "قلعة صلاح الدين",
+    "note_en": "This historic site is an Ayyubid castle.",
+    "note_ar": "هذا الموقع التاريخي عبارة عن قلعة أيوبية."
+   },
+   {
+    "en": "Ugarit",
+    "ar": "أوغاريت",
+    "note_en": "It is an archaeological site dating back to the Bronze Age.",
+    "note_ar": "هو موقع أثري يعود تاريخه إلى العصر البرونزي."
+   },
+   {
+    "en": "Paltus",
+    "ar": "بالتوس",
+    "note_en": "It is an ancient Phoenician city.",
+    "note_ar": "هي مدينة فينيقية قديمة."
+   },
+   {
+    "en": "Slinfah",
+    "ar": "صلنفة",
+    "note_en": "It is one of Syria's most famed resorts located in the Syrian Coastal Mountains.",
+    "note_ar": "تعد من أشهر المنتجات في سوريا وتقع في الجبال الساحلية السورية."
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/Latakia_Governorate"
+ },
+ {
+  "id": "tartus",
+  "en": "Tartus",
+  "ar": "محافظة طرطوس",
+  "capital_en": "Tartus",
+  "capital_ar": "طرطوس",
+  "summary_en": "Located in western Syria along the Mediterranean Sea, Tartus Governorate features a mountainous inland terrain along the Syrian Coastal Mountain Range. Historically part of the Alawite State from 1920 to 1936, it was established as a separate governorate from Latakia in 1972.",
+  "summary_ar": "تقع محافظة طرطوس في غرب سوريا على البحر الأبيض المتوسط، وتتميز بتضاريس جبلية داخلية ضمن سلسلة جبال الساحل السوري. كانت جزءاً من دولة العلويين من عام 1920 إلى 1936 قبل فصلها عن محافظة اللاذقية وتأسيسها كمحافظة في عام 1972.",
+  "places": [
+   {
+    "en": "Amrit",
+    "ar": "عمريت",
+    "note_en": "An archaeological site known as an ancient Phoenician city.",
+    "note_ar": "موقع أثري يُعرف كمدينة فينيقية قديمة."
+   },
+   {
+    "en": "Margat",
+    "ar": "المرقب",
+    "note_en": "A historic Crusader castle located in the governorate.",
+    "note_ar": "قلعة صليبية تاريخية تقع في المحافظة."
+   },
+   {
+    "en": "Citadel of Arwad",
+    "ar": "قلعة أرواد",
+    "note_en": "A historic citadel located on Arwad, the largest of five small offshore islands.",
+    "note_ar": "قلعة تاريخية تقع في جزيرة أرواد، وهي أكبر الجزر الخمس الصغيرة قبالة الساحل."
+   },
+   {
+    "en": "Al-Kahf Castle",
+    "ar": "قلعة الكهف",
+    "note_en": "An Isma'ili castle situated in the region.",
+    "note_ar": "قلعة إسماعيلية تقع في المنطقة."
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/Tartus_Governorate"
+ },
+ {
+  "id": "idlib",
+  "en": "Idlib",
+  "ar": "محافظة إدلب",
+  "capital_en": "Idlib",
+  "capital_ar": "إدلب",
+  "summary_en": "Located in northwestern Syria, Idlib Governorate holds roughly a third of the country's monuments and archaeological sites. Historically, it served as a key meeting point for ancient trade caravans.",
+  "summary_ar": "تقع محافظة إدلب في شمال غرب سوريا، وتحتوي على حوالي ثلث المعالم والمواقع الأثرية في البلاد. وشكلت تاريخياً نقطة التقاء رئيسية لقوافل التجارة القديمة.",
+  "places": [
+   {
+    "en": "Ebla",
+    "ar": "إبلا",
+    "note_en": "A Bronze Age archaeological site known for its cuneiform tablets that linked the Mediterranean world with the Far East.",
+    "note_ar": "موقع أثري يعود إلى العصر البرونزي، اشتهر بألواحه المسمارية وربط العالم المتوسطي بالشرق الأقصى."
+   },
+   {
+    "en": "Serjilla",
+    "ar": "سرجيلا",
+    "note_en": "An ancient archaeological site located among the region's Dead Cities.",
+    "note_ar": "موقع أثري قديم يقع ضمن ما يُعرف بالمدن الميتة في المنطقة."
+   },
+   {
+    "en": "Bara",
+    "ar": "البارة",
+    "note_en": "An ancient archaeological site situated within the governorate.",
+    "note_ar": "موقع أثري قديم يقع داخل المحافظة."
+   },
+   {
+    "en": "Tell Touqan",
+    "ar": "تل طوقان",
+    "note_en": "An ancient archaeological site preserved in Idlib Governorate.",
+    "note_ar": "موقع أثري قديم يقع في محافظة إدلب."
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/Idlib_Governorate"
+ },
+ {
+  "id": "deir-ez-zor",
+  "en": "Deir ez-Zor",
+  "ar": "محافظة دير الزور",
+  "capital_en": "Deir ez-Zor",
+  "capital_ar": "دير الزور",
+  "summary_en": "Deir ez-Zor Governorate is located in eastern Syria, bordering Iraq, and is divided roughly equally from northwest to southeast by the Euphrates River.",
+  "summary_ar": "تقع محافظة دير الزور في شرق سوريا على الحدود مع العراق، ويقسمها نهر الفرات مناصفة تقريباً من الشمال الغربي إلى الجنوب الشرقي.",
+  "places": [
+   {
+    "en": "Dura-Europos",
+    "ar": "دورا أوروبوس",
+    "note_en": "Dura-Europos is a historic site located within the governorate.",
+    "note_ar": "دورا أوروبوس هو موقع تاريخي يقع داخل المحافظة."
+   },
+   {
+    "en": "Mari",
+    "ar": "ماري",
+    "note_en": "Mari is one of the ancient historic sites in Deir ez-Zor Governorate.",
+    "note_ar": "ماري هي إحدى المواقع التاريخية القديمة في محافظة دير الزور."
+   },
+   {
+    "en": "Zalabiye",
+    "ar": "الزلبية",
+    "note_en": "Zalabiye is a historic site situated in the governorate.",
+    "note_ar": "زلابية هو موقع تاريخي يقع في المحافظة."
+   },
+   {
+    "en": "Terqa",
+    "ar": "ترقا",
+    "note_en": "Terqa is a historic site located in the region.",
+    "note_ar": "ترقا هي موقع تاريخي يقع في المنطقة."
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/Deir_ez-Zor_Governorate"
+ },
+ {
+  "id": "raqqa",
+  "en": "Raqqa",
+  "ar": "محافظة الرقة",
+  "capital_en": "Raqqa",
+  "capital_ar": "الرقة",
+  "summary_en": "Situated in the north of Syria, Raqqa Governorate covers an area of 19,618 square kilometers with Raqqa as its capital. Originally created from Deir ez-Zor Governorate in 1957 as Al-Rashid Governorate, it was officially renamed Raqqa Governorate in 1970.",
+  "summary_ar": "تقع محافظة الرقة في شمال سوريا وتغطي مساحة 19,618 كيلومتر مربع وعاصمتها مدينة الرقة. انشئت في الأصل اقتطاعاً من محافظة دير الزور عام 1957 باسم محافظة الرشيد، وثم تغير اسمها إلى محافظة الرقة عام 1970.",
+  "places": [
+   {
+    "en": "Raqqa",
+    "ar": "الرقة",
+    "note_en": "Raqqa is the provincial capital and major settlement of the governorate.",
+    "note_ar": "الرقة هي عاصمة المحافظة وإحدى مستوطناتها الرئيسية."
+   },
+   {
+    "en": "Tabqa Dam",
+    "ar": "سد الطبقة",
+    "note_en": "Located on the Euphrates River, Tabqa Dam is the largest hydroelectric dam in Syria.",
+    "note_ar": "يقع سد الطبقة على نهر الفرات وهو أكبر سد لكهرباء المياه في سوريا."
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/Raqqa_Governorate"
+ },
+ {
+  "id": "al-hasakah",
+  "en": "Hasakah",
+  "ar": "محافظة الحسكة",
+  "capital_en": "Hasakah",
+  "capital_ar": "الحسكة",
+  "summary_en": "Hasakah Governorate is located in the far north-east corner of Syria, featuring fertile lands, plentiful water, and over one hundred archaeological sites. Formerly known as al-Jazira Province, it comprises the lower part of Upper Mesopotamia.",
+  "summary_ar": "تقع محافظة الحسكة في أقصى الشمال الشرقي من سوريا، وتتميز بأراضيها الخصبة ومياهها الوفيرة وأكثر من مائة موقع أثري. وكانت تُعرف سابقاً باسم محافظة الجزيرة وتُشكل الجزء السفلي من الجزيرة الفراتية.",
+  "places": [
+   {
+    "en": "Hasakah",
+    "ar": "الحسكة",
+    "note_en": "Founded in 1922, Hasakah serves as the capital city of the governorate.",
+    "note_ar": "تأسست مدينة الحسكة في عام 1922 وتعتبر عاصمة المحافظة."
+   },
+   {
+    "en": "Qamishli",
+    "ar": "القامشلي",
+    "note_en": "Founded in 1926, Qamishli was built by French mandate authorities to house refugees.",
+    "note_ar": "تأسست مدينة القامشلي عام 1926 وبنتها سلطات الانتداب الفرنسي لإيواء اللاجئين."
+   },
+   {
+    "en": "Amuda",
+    "ar": "عامودا",
+    "note_en": "Amuda is a town in the governorate with a history of diverse ethnic settlements.",
+    "note_ar": "عامودا هي بلدة في المحافظة تتميز بتاريخ استيطاني متنوع إثنياً."
+   },
+   {
+    "en": "al-Malikiyah",
+    "ar": "المالكية",
+    "note_en": "Formerly named Derik, al-Malikiyah is located in the north-eastern region of the governorate.",
+    "note_ar": "كانت تُعرف سابقاً باسم ديريك، وتقع المالكية في المنطقة الشمالية الشرقية من المحافظة."
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/Al-Hasakah_Governorate"
+ },
+ {
+  "id": "daraa",
+  "en": "Daraa",
+  "ar": "محافظة درعا",
+  "capital_en": "Daraa",
+  "capital_ar": "درعا",
+  "summary_en": "Daraa Governorate is situated in the south-west of Syria. It is bordered by Jordan to the south, Quneitra Governorate and Golan Heights to the west, Rif Dimashq Governorate to the north, and Suwayda Governorate to the east.",
+  "summary_ar": "تقع محافظة درعا في جنوب غرب سوريا. وتحدها الأردن جنوباً، ومحافظة القنيطرة وهضبة الجولان غرباً، ومحافظة ريف دمشق شمالاً، ومحافظة السويداء شرقاً.",
+  "places": [
+   {
+    "en": "Daraa",
+    "ar": "درعا",
+    "note_en": "Daraa is the capital city of the Daraa Governorate.",
+    "note_ar": "درعا هي عاصمة محافظة درعا."
+   },
+   {
+    "en": "Yarmouk Valley",
+    "ar": "وادي اليرموك",
+    "note_en": "A natural valley located on the border with Jordan.",
+    "note_ar": "وادٍ طبيعي يقع على الحدود مع الأردن."
+   },
+   {
+    "en": "Bosra",
+    "ar": "بصرى",
+    "note_en": "Bosra is a town and sub-district located within the Daraa District.",
+    "note_ar": "بصرى هي بلدة وناحية تقع ضمن منطقة درعا."
+   },
+   {
+    "en": "Tasil",
+    "ar": "تسيل",
+    "note_en": "Tasil is a town and sub-district located in the Izraa District.",
+    "note_ar": "تسيل هي بلدة وناحية تقع في منطقة ازرع."
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/Daraa_Governorate"
+ },
+ {
+  "id": "as-suwayda",
+  "en": "Suwayda",
+  "ar": "محافظة السويداء",
+  "capital_en": "Suwayda",
+  "capital_ar": "السويداء",
+  "summary_en": "Suwayda Governorate is the southernmost governorate of Syria, bordering Daraa, Rif Dimashq, and Jordan. Geographically, it comprises almost all of Jabal al-Druze, part of Lajat, and part of the arid steppe of Harrat al-Sham.",
+  "summary_ar": "محافظة السويداء هي المحافظة الأكثر جنوبية في سوريا، وتحدها محافظة درعا وريف دمشق والأردن. وتضم جغرافياً معظم جبل الدروز وجزءاً من اللجاة وحرة الشام.",
+  "places": [
+   {
+    "en": "Suwayda",
+    "ar": "السويداء",
+    "note_en": "It is the capital and largest city of the governorate.",
+    "note_ar": "هي عاصمة المحافظة وأكبر مدنها."
+   },
+   {
+    "en": "Jabal al-Druze",
+    "ar": "جبل العرب",
+    "note_en": "A mountain region that forms most of the governorate's geography and features a Druze shrine at its peak.",
+    "note_ar": "منطقة جبلية تشكل معظم جغرافيا المحافظة وتضم مزاراً للدروز في قمتها."
+   },
+   {
+    "en": "Shahba",
+    "ar": "شهبا",
+    "note_en": "One of the three main cities and district centers in the governorate.",
+    "note_ar": "إحدى المدن الثلاث الرئيسية ومراكز المناطق في المحافظة."
+   },
+   {
+    "en": "Salkhad",
+    "ar": "صلخد",
+    "note_en": "A main city and district center located in Suwayda Governorate.",
+    "note_ar": "مدينة رئيسية ومركز منطقة تقع في محافظة السويداء."
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/As-Suwayda_Governorate"
+ },
+ {
+  "id": "quneitra",
+  "en": "Quneitra",
+  "ar": "محافظة القنيطرة",
+  "capital_en": "Quneitra (de jure), Madinat al-Salam (de facto)",
+  "capital_ar": "القنيطرة (رسمياً)، مدينة السلام (فعلياً)",
+  "summary_en": "Quneitra Governorate is situated in southern Syria and officially includes the Israel-occupied Golan Heights. It was established in 1964 due to the strategic and military importance of the Golan Heights along the border.",
+  "summary_ar": "تقع محافظة القنيطرة في جنوب سوريا وتضم رسمياً هضبة الجولان التي تحتلها إسرائيل. تأسست المحافظة عام 1964 نظراً للأهمية الاستراتيجية والعسكرية لهضبة الجولان على طول الحدود.",
+  "places": [
+   {
+    "en": "Nimrod Fortress",
+    "ar": "قلعة نمرود",
+    "note_en": "A fortress built by the Ayyubids and hugely enlarged by the Mamluks.",
+    "note_ar": "قلعة بنيت على يد الأيوبيين وتم توسيعها بشكل كبير على يد المماليك."
+   },
+   {
+    "en": "Quneitra",
+    "ar": "القنيطرة",
+    "note_en": "The now abandoned de jure capital city destroyed before the Israeli withdrawal in June 1974.",
+    "note_ar": "العاصمة الرسمية المهجورة حالياً والتي دُمرت قبل الانسحاب الإسرائيلي في يونيو 1974."
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/Quneitra_Governorate"
+ }
+]

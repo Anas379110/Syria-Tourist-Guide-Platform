@@ -8,13 +8,17 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="دليل سوريا السياحي — Syria Tourist Guide">
 <meta property="og:description" content="مواقع التراث العالمي الستة في سوريا، بمعلومات من اليونسكو مع روابط المصادر.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/app.css">
 <script>try{var l=localStorage.getItem("stg-lang")||"ar";document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";}catch(e){}</script>
 </head>
 <body>
 <header class="top">
   <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="brand"></span></div>
-  <button id="langBtn" class="lang" type="button" aria-label="language">EN</button>
+  <div class="tools"><button id="installBtn" class="lang hidden" type="button" data-i18n="install"></button><a id="apkBtn" class="lang" href="https://github.com/Anas379110/Syria-Tourist-Guide-Platform/releases/latest/download/syria-guide.apk" data-i18n="apk"></a><button id="langBtn" class="lang" type="button" aria-label="language">EN</button></div>
 </header>
 <main>
   <section class="hero">
@@ -24,6 +28,12 @@
   <section class="notice" id="notice">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg>
     <p data-i18n="notice"></p>
+  </section>
+  <section>
+    <div class="row-head"><h2 data-i18n="govTitle"></h2><input id="gq" type="search" data-i18n-ph="searchGov"></div>
+    <p class="sub" data-i18n="govSub"></p>
+    <div id="govGrid" class="grid"></div>
+    <p id="govEmpty" class="empty hidden" data-i18n="empty"></p>
   </section>
   <section>
     <div class="row-head"><h2 data-i18n="sitesTitle"></h2><input id="q" type="search" data-i18n-ph="searchPh"></div>

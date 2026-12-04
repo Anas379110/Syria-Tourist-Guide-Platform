@@ -1,0 +1,41 @@
+name: android-apk
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Wrap the PWA in an Android shell (Capacitor)
+        run: |
+          mkdir -p /tmp/shell && cd /tmp/shell
+          npm init -y >/dev/null
+          npm i @capacitor/core @capacitor/cli @capacitor/android --no-audit --no-fund
+          cp -r "$GITHUB_WORKSPACE/docs" www
+          npx cap init "Syria Guide" com.anas379110.syriaguide --web-dir www
+          npx cap add android
+          npx cap sync android
+      - name: Build debug-signed APK
+        working-directory: /tmp/shell/android
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Collect APK
+        run: |
+          mkdir -p dist
+          cp /tmp/shell/android/app/build/outputs/apk/debug/app-debug.apk dist/syria-guide.apk
+          ls -l dist/syria-guide.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: syria-guide-apk, path: dist/syria-guide.apk }
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          gh release create "$TAG" dist/syria-guide.apk --title "Syria Guide Android $TAG" --notes "Android build of the Syria Tourist Guide web app (debug-signed APK: allow install from this source on your phone). Web version: https://anas379110.github.io/Syria-Tourist-Guide-Platform/" --latest

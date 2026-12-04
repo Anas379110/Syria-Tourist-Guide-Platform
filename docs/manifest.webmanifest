@@ -1,0 +1,17 @@
+{
+  "name": "دليل سوريا السياحي — Syria Tourist Guide",
+  "short_name": "Syria Guide",
+  "description": "Guide to Syria's 14 governorates and six UNESCO World Heritage sites, works offline",
+  "lang": "ar",
+  "dir": "auto",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#0b3d2e",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
