@@ -14,7 +14,8 @@
   };
   var LANG=localStorage.getItem("stg-lang")||"ar", DATA=[];
   var $=function(s){return document.querySelector(s)};
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function safe(u){return /^https:\/\//.test(u)?esc(u):"#"}
   function i18n(){
     document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
     document.querySelectorAll("[data-i18n]").forEach(function(e){e.textContent=T[LANG][e.dataset.i18n]});
@@ -27,8 +28,8 @@
     var list=DATA.filter(function(x){return !q||(x.ar.name+" "+x.en.name).toLowerCase().indexOf(q)>-1});
     $("#empty").classList.toggle("hidden",list.length>0);
     $("#grid").innerHTML=list.map(function(x){var c=x[LANG];
-      return '<article class="card"><span class="chip">'+T[LANG].inscribed+' '+x.year+'</span><h3>'+esc(c.name)+'</h3><p>'+esc(c.text)+'</p><div class="acts">'+
-      '<a href="'+x.unesco+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M10 14L20 4"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>'+T[LANG].unesco+'</a>'+
+      return '<article class="card"><span class="chip">'+T[LANG].inscribed+' '+esc(x.year)+'</span><h3>'+esc(c.name)+'</h3><p>'+esc(c.text)+'</p><div class="acts">'+
+      '<a href="'+safe(x.unesco)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M10 14L20 4"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>'+T[LANG].unesco+'</a>'+
       '<a href="https://www.openstreetmap.org/search?query='+encodeURIComponent(x.q)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'+T[LANG].map+'</a></div></article>'}).join("");
   }
   $("#langBtn").addEventListener("click",function(){LANG=LANG==="ar"?"en":"ar";localStorage.setItem("stg-lang",LANG);i18n();render()});
