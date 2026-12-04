@@ -1,0 +1,86 @@
+[
+ {
+  "id": "damascus",
+  "year": 1979,
+  "unesco": "https://whc.unesco.org/en/list/20/",
+  "q": "Ancient City of Damascus",
+  "ar": {
+   "name": "مدينة دمشق القديمة",
+   "text": "تأسست دمشق في الألفية الثالثة قبل الميلاد، وهي من أقدم مدن الشرق الأوسط. ازدهرت فيها في العصور الوسطى حرف مثل صناعة السيوف والدانتيل، وتضم نحو 125 أثراً من عصور مختلفة."
+  },
+  "en": {
+   "name": "Ancient City of Damascus",
+   "text": "Founded in the 3rd millennium BC, Damascus is one of the oldest cities in the Middle East. In the Middle Ages it was a centre of craft industry, known for swords and lace, and it holds some 125 monuments from different periods."
+  }
+ },
+ {
+  "id": "bosra",
+  "year": 1980,
+  "unesco": "https://whc.unesco.org/en/list/22/",
+  "q": "Bosra, Syria",
+  "ar": {
+   "name": "مدينة بصرى القديمة",
+   "text": "مدينة قديمة أُدرجت على قائمة التراث العالمي عام 1980. تعمل لجنة حماية أُنشئت عام 2007 على توجيه خطة عامة لحماية الموقع واستخدامه مستقبلاً."
+  },
+  "en": {
+   "name": "Ancient City of Bosra",
+   "text": "An ancient city inscribed on the World Heritage List in 1980. A Protection Committee set up in 2007 guides a master plan for the site and its future use."
+  }
+ },
+ {
+  "id": "palmyra",
+  "year": 1980,
+  "unesco": "https://whc.unesco.org/en/list/23/",
+  "q": "Palmyra, Syria",
+  "ar": {
+   "name": "موقع تدمر",
+   "text": "واحة في الصحراء السورية شمال شرق دمشق، فيها آثار ضخمة لمدينة كانت من أهم المراكز الثقافية في العالم القديم."
+  },
+  "en": {
+   "name": "Site of Palmyra",
+   "text": "An oasis in the Syrian desert, north-east of Damascus, with the monumental ruins of a great city that was one of the most important cultural centres of the ancient world."
+  }
+ },
+ {
+  "id": "aleppo",
+  "year": 1986,
+  "unesco": "https://whc.unesco.org/en/list/21/",
+  "q": "Ancient City of Aleppo",
+  "ar": {
+   "name": "مدينة حلب القديمة",
+   "text": "تقع عند ملتقى طرق تجارية منذ الألفية الثانية قبل الميلاد، وحكمها على التوالي الحثيون والآشوريون والعرب والمغول والمماليك والعثمانيون. من معالمها القلعة التي تعود إلى القرن الثالث عشر والجامع الكبير من القرن الثاني عشر."
+  },
+  "en": {
+   "name": "Ancient City of Aleppo",
+   "text": "Located at the crossroads of several trade routes from the 2nd millennium BC, Aleppo was ruled by the Hittites, Assyrians, Arabs, Mongols, Mamelukes and Ottomans. Its 13th-century citadel and 12th-century Great Mosque are among its landmarks."
+  }
+ },
+ {
+  "id": "crac",
+  "year": 2006,
+  "unesco": "https://whc.unesco.org/en/list/1229/",
+  "q": "Krak des Chevaliers",
+  "ar": {
+   "name": "قلعة الحصن وقلعة صلاح الدين",
+   "text": "موقعان قلعيان أُدرجا معاً عام 2006. تقع قلعة صلاح الدين في منطقة معزولة ولم تتغير كثيراً في القرون الأخيرة، وهي اليوم موقع أثري خضع لبعض أعمال الترميم."
+  },
+  "en": {
+   "name": "Crac des Chevaliers and Qal'at Salah El-Din",
+   "text": "Two castle sites inscribed together in 2006. Qal'at Salah El-Din lies in an isolated region and saw few changes in recent centuries; it is now an archaeological site that has had some restoration."
+  }
+ },
+ {
+  "id": "villages",
+  "year": 2011,
+  "unesco": "https://whc.unesco.org/en/list/1348/",
+  "q": "Ancient Villages of Northern Syria",
+  "ar": {
+   "name": "القرى القديمة في شمال سوريا",
+   "text": "مجموعة قرى بقيت أحجارها دون إعادة استخدام لنحو ألف عام ودون حملات ترميم في القرن العشرين، فحافظت على درجة عالية من الأصالة في مواقعها ومناظرها الطبيعية."
+  },
+  "en": {
+   "name": "Ancient Villages of Northern Syria",
+   "text": "A group of villages left without human occupation for a thousand years, with no re-use of stones and no restoration in the 20th century, so the property and its landscapes kept a very high degree of authenticity."
+  }
+ }
+]

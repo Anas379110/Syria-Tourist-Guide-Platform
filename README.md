@@ -1,20 +1,22 @@
-# Tourist Guide for the Syrian Governorates
-**Syria Tourist Guide — Web & Mobile Platform** · Category: Web / App
+# Syria Tourist Guide
 
-> Project overview document — source code is not included.
+A bilingual (Arabic / English) web guide to Syria's six UNESCO World Heritage sites.
 
-## Project Overview
-A web site + mobile app platform that consolidates reliable information about cities, landmarks, hotels, and maps in one place, with primary Arabic content and English later.
+Live: https://anas379110.github.io/Syria-Tourist-Guide-Platform/
 
-## Key Points
-- A guide for each governorate and for each city and tourist town
-- Categories: Archaeological sites, Nature, Markets, Restaurants, Hotels, Services
-- Maps, routes, photos, opening hours, and contact numbers
+## What it has
+- Six sites: Ancient City of Damascus, Bosra, Site of Palmyra, Ancient City of Aleppo, Crac des Chevaliers and Qal'at Salah El-Din, Ancient Villages of Northern Syria.
+- Arabic (RTL) and English (LTR) with a language switch, search, and map links to OpenStreetMap.
+- Each site links to its UNESCO page. The text is adapted from those pages: https://whc.unesco.org/en/statesparties/sy/
+- No opening hours, phone numbers or prices, because they are not confirmed by an official source.
 
-## Role
-Web/Apps Developer: Build the web application from the frontend to backend services and integrations.
+## Stack
+Static HTML, CSS and JavaScript in `docs/`, served by nginx in Docker.
 
-## Technologies Used
-Next.js, TypeScript, Flutter, Google Maps API, PostgreSQL, next-intl (RTL), Vercel
+## Run
+```
+docker compose up --build   # http://localhost:8080
+```
+The `docker` GitHub Actions workflow builds the image, starts it and checks the page and data.
 
-Details in [TECHSTACK.md](./TECHSTACK.md).
+The earlier plan (Next.js, Flutter, PostgreSQL) is in `TECHSTACK.md` and is not part of this version.
