@@ -2,7 +2,7 @@
 
 A bilingual (Arabic / English) guide to Syria's 14 governorates and six UNESCO World Heritage sites. It is a web app, an installable PWA that works offline, and a free Android APK.
 
-- Live: https://anas379110.github.io/Syria-Tourist-Guide-Platform/
+- Live: https://syria-tourist-guide-platform.vercel.app/
 - Android APK: https://github.com/Anas379110/Syria-Tourist-Guide-Platform/releases/latest/download/syria-guide.apk (debug-signed: allow install from this source)
 
 ## Content and sources
