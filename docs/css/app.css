@@ -42,3 +42,7 @@ a.lang{text-decoration:none;display:inline-block}
 .src{font-size:.85rem}
 .src a{color:var(--mut)}
 @media(max-width:480px){.top{flex-wrap:wrap;gap:8px}.tools{flex-wrap:wrap}}
+
+.map-source{font-size:.86rem;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 10px}
+.map-source a{color:var(--g2);font-weight:600}
+.map-source small{flex-basis:100%;font-size:inherit}
