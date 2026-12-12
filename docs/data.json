@@ -60,6 +60,14 @@
   "year": 2006,
   "unesco": "https://whc.unesco.org/en/list/1229/",
   "q": "Krak des Chevaliers",
+  "mapPoints": {
+   "source": "https://whc.unesco.org/en/list/1229/maps/",
+   "verifiedOn": "2026-12-12",
+   "sites": [
+    {"ar": "قلعة الحصن", "en": "Crac des Chevaliers", "lat": 34.756667, "lon": 36.294444, "q": "Krak des Chevaliers, Syria"},
+    {"ar": "قلعة صلاح الدين", "en": "Qal’at Salah El-Din", "lat": 35.595556, "lon": 36.056944, "q": "Citadel of Salah Ed-Din, Syria"}
+   ]
+  },
   "ar": {
    "name": "قلعة الحصن وقلعة صلاح الدين",
    "text": "موقعان قلعيان أُدرجا معاً عام 2006. تقع قلعة صلاح الدين في منطقة معزولة ولم تتغير كثيراً في القرون الأخيرة، وهي اليوم موقع أثري خضع لبعض أعمال الترميم."
