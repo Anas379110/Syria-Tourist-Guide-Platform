@@ -96,6 +96,11 @@ jobs:
             adb forward tcp:9223 "localabstract:webview_devtools_remote_$pid"
             node "$RUNNER_TEMP/p62-webview.mjs" "$phase"
             adb forward --remove tcp:9223
+            if [[ "$phase" == fresh ]]; then
+              adb shell input keyevent KEYCODE_HOME
+              sleep 5
+              printf '%s\n' 'Backgrounded test app normally; allowed five seconds for WebView storage to flush.'
+            fi
           done
           BASH
           cat > "$RUNNER_TEMP/p62-webview.mjs" <<'JS'
