@@ -2,5 +2,10 @@
   "framework": null,
   "buildCommand": "",
   "installCommand": "",
-  "outputDirectory": "docs"
+  "outputDirectory": "docs",
+  "git": {
+    "deploymentEnabled": {
+      "test/android-side-by-side": false
+    }
+  }
 }
