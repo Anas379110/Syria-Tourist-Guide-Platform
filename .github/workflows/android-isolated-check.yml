@@ -103,12 +103,22 @@ jobs:
           for pkg in "$old" "$new"; do adb shell am force-stop "$pkg"; launch "$pkg"; find_text "Guide to Syria's 14 governorates"; done
           printf '%s\n' 'Both packages installed and reopened in English with Wi-Fi and mobile data disabled.'
           BASH
-      - name: Enable acceleration on the disposable runner
+      - name: Select emulator acceleration on the disposable runner
+        id: accel
+        shell: bash
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-          test -r /dev/kvm && test -w /dev/kvm
+          if [[ -c /dev/kvm ]]; then
+            sudo chgrp "$(id -gn)" /dev/kvm
+            sudo chmod g+rw /dev/kvm
+          fi
+          if [[ -r /dev/kvm && -w /dev/kvm ]]; then
+            echo 'Using available hardware acceleration.'
+            echo 'options=' >> "$GITHUB_OUTPUT"
+          else
+            echo 'No accessible KVM device; using Android Emulator software mode.'
+            echo 'options=-accel off' >> "$GITHUB_OUTPUT"
+          fi
+          printf 'Available CPU cores: %s\n' "$(nproc)"
       - name: Install and open both APKs on one isolated emulator
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         with:
@@ -116,5 +126,5 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_2
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-audio -no-boot-anim -no-metrics
+          emulator-options: -no-window -gpu swiftshader -no-snapshot -no-audio -no-boot-anim -no-metrics ${{ steps.accel.outputs.options }}
           script: bash "$RUNNER_TEMP/p62-side-by-side.sh" "$RUNNER_TEMP/syria-guide-check/legacy.apk" "$RUNNER_TEMP/syria-guide-check/android/app/build/outputs/apk/debug/app-debug.apk"
