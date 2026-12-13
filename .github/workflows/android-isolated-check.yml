@@ -110,16 +110,16 @@ jobs:
           const base='http://127.0.0.1:9223';
           let target;
           for(let i=0;i<25&&!target;i++){
-            try{const r=await fetch(base+'/json/list',{signal:AbortSignal.timeout(1000)});target=(await r.json()).find(t=>t.type==='page'&&t.webSocketDebuggerUrl);}catch{}
+            try{const r=await fetch(base+'/json/list',{signal:AbortSignal.timeout(1000)});target=(await r.json()).find(t=>t.type==='page'&&t.webSocketDebuggerUrl&&/^https?:\/\/localhost(?:[/:]|$)/.test(t.url));}catch{}
             if(!target)await new Promise(r=>setTimeout(r,800));
           }
           assert.ok(target,'debug WebView target unavailable');
           const socket=new WebSocket(target.webSocketDebuggerUrl);let id=0;
           await new Promise((res,rej)=>{setTimeout(()=>rej(new Error('WebView socket timeout')),10000).unref();socket.addEventListener('open',res,{once:true});socket.addEventListener('error',rej,{once:true});});
-          async function evaluate(expression){return await new Promise((res,rej)=>{const current=++id;const timer=setTimeout(()=>{socket.removeEventListener('message',onMessage);rej(new Error('WebView evaluation timed out'));},5000);const onMessage=e=>{const data=JSON.parse(e.data);if(data.id!==current)return;clearTimeout(timer);socket.removeEventListener('message',onMessage);if(data.error||data.result.exceptionDetails)rej(new Error('WebView evaluation rejected'));else res(data.result.result.value);};socket.addEventListener('message',onMessage);socket.send(JSON.stringify({id:current,method:'Runtime.evaluate',params:{expression,returnByValue:true}}));});}
+          async function evaluate(expression){return await new Promise((res,rej)=>{const current=++id;const timer=setTimeout(()=>{socket.removeEventListener('message',onMessage);rej(new Error('WebView evaluation timed out'));},5000);const onMessage=e=>{const data=JSON.parse(e.data);if(data.id!==current)return;clearTimeout(timer);socket.removeEventListener('message',onMessage);if(data.error||data.result.exceptionDetails)rej(new Error('WebView evaluation rejected: '+(data.error?.message ?? data.result?.exceptionDetails?.exception?.className ?? 'execution context unavailable')));else res(data.result.result.value);};socket.addEventListener('message',onMessage);socket.send(JSON.stringify({id:current,method:'Runtime.evaluate',params:{expression,returnByValue:true}}));});}
           const state=`({lang:document.documentElement.lang, dir:document.documentElement.dir, saved:localStorage.getItem('stg-lang'), sites:document.querySelectorAll('#grid .card').length, governorates:document.querySelectorAll('#govGrid .card').length, local:location.hostname==='localhost', heading:document.querySelector('h1')?.textContent})`;
           try{
-           let view;for(let i=0;i<28;i++){view=await evaluate(state);if(view.sites===6&&view.governorates===14)break;await new Promise(r=>setTimeout(r,750));}
+           let view;for(let i=0;i<28;i++){try{view=await evaluate(state);if(view.sites===6&&view.governorates===14)break;}catch(error){if(i===27)throw error;}await new Promise(r=>setTimeout(r,750));}
            assert.equal(view.local,true);assert.equal(view.sites,6,'World Heritage cards');assert.equal(view.governorates,14,'governorate cards');
            if(phase==='fresh'){
              assert.equal(view.lang,'ar');assert.equal(view.dir,'rtl');assert.equal(view.saved,null);assert.equal(view.heading,'دليل المحافظات السورية الأربع عشرة');
