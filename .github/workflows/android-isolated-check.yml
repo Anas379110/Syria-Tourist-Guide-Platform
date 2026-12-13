@@ -29,6 +29,7 @@ jobs:
           npm install --no-audit --no-fund --save-exact @capacitor/core@7.6.11 @capacitor/cli@7.6.11 @capacitor/android@7.6.11
           cp -a "$GITHUB_WORKSPACE/docs" www
           npx --no-install cap init 'Syria Guide TEST ONLY' com.anas379110.syriaguide.testonly --web-dir www
+          node -e 'const fs=require("node:fs"),p="capacitor.config.json",c=JSON.parse(fs.readFileSync(p));c.android={webContentsDebuggingEnabled:true};fs.writeFileSync(p,JSON.stringify(c));'
           npx --no-install cap add android
           npx --no-install cap sync android
           cd android
@@ -68,6 +69,62 @@ jobs:
           for pkg in "$old" "$new"; do adb shell pm path "$pkg" | grep -q '^package:'; done
           printf '%s\n' 'PASS: both APKs remain installed and both launch on the same isolated emulator.'
           BASH
+          cat > "$RUNNER_TEMP/p62-offline.sh" <<'BASH'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          if [[ -z ${ANDROID_SERIAL:-} ]]; then
+            mapfile -t serials < <(adb devices | awk '$2 == "device" && $1 ~ /^emulator-/ {print $1}')
+            [[ ${#serials[@]} == 1 ]]
+            export ANDROID_SERIAL=${serials[0]}
+          fi
+          [[ "$ANDROID_SERIAL" =~ ^emulator-[0-9]+$ ]]
+          [[ $(adb shell getprop ro.kernel.qemu | tr -d '\r') == 1 ]]
+          pkg=com.anas379110.syriaguide.testonly
+          # Only the isolated test package is reset. The public install is not touched.
+          adb shell pm clear "$pkg" | grep -q '^Success'
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb shell svc data disable
+          trap 'adb forward --remove tcp:9223; adb shell cmd connectivity airplane-mode disable' EXIT
+          [[ $(adb shell settings get global airplane_mode_on | tr -d '\r') == 1 ]]
+          [[ $(adb shell settings get global wifi_on | tr -d '\r') == 0 ]]
+          for phase in fresh persisted; do
+            adb shell am force-stop "$pkg"
+            adb shell am start -W -n "$pkg/.MainActivity" | grep '^Status: ok'
+            pid=$(adb shell pidof "$pkg" | tr -d '\r')
+            [[ "$pid" =~ ^[0-9]+$ ]]
+            adb forward tcp:9223 "localabstract:webview_devtools_remote_$pid"
+            node "$RUNNER_TEMP/p62-webview.mjs" "$phase"
+            adb forward --remove tcp:9223
+          done
+          BASH
+          cat > "$RUNNER_TEMP/p62-webview.mjs" <<'JS'
+          import assert from 'node:assert/strict';
+          const [phase]=process.argv.slice(2);
+          assert.ok(['fresh','persisted'].includes(phase));
+          const base='http://127.0.0.1:9223';
+          let target;
+          for(let i=0;i<25&&!target;i++){
+            try{const r=await fetch(base+'/json/list',{signal:AbortSignal.timeout(1000)});target=(await r.json()).find(t=>t.type==='page'&&t.webSocketDebuggerUrl);}catch{}
+            if(!target)await new Promise(r=>setTimeout(r,800));
+          }
+          assert.ok(target,'debug WebView target unavailable');
+          const socket=new WebSocket(target.webSocketDebuggerUrl);let id=0;
+          await new Promise((res,rej)=>{setTimeout(()=>rej(new Error('WebView socket timeout')),10000).unref();socket.addEventListener('open',res,{once:true});socket.addEventListener('error',rej,{once:true});});
+          async function evaluate(expression){return await new Promise((res,rej)=>{const current=++id;const timer=setTimeout(()=>{socket.removeEventListener('message',onMessage);rej(new Error('WebView evaluation timed out'));},5000);const onMessage=e=>{const data=JSON.parse(e.data);if(data.id!==current)return;clearTimeout(timer);socket.removeEventListener('message',onMessage);if(data.error||data.result.exceptionDetails)rej(new Error('WebView evaluation rejected'));else res(data.result.result.value);};socket.addEventListener('message',onMessage);socket.send(JSON.stringify({id:current,method:'Runtime.evaluate',params:{expression,returnByValue:true}}));});}
+          const state=`({lang:document.documentElement.lang, dir:document.documentElement.dir, saved:localStorage.getItem('stg-lang'), sites:document.querySelectorAll('#grid .card').length, governorates:document.querySelectorAll('#govGrid .card').length, local:location.hostname==='localhost', heading:document.querySelector('h1')?.textContent})`;
+          try{
+           let view;for(let i=0;i<28;i++){view=await evaluate(state);if(view.sites===6&&view.governorates===14)break;await new Promise(r=>setTimeout(r,750));}
+           assert.equal(view.local,true);assert.equal(view.sites,6,'World Heritage cards');assert.equal(view.governorates,14,'governorate cards');
+           if(phase==='fresh'){
+             assert.equal(view.lang,'ar');assert.equal(view.dir,'rtl');assert.equal(view.saved,null);assert.equal(view.heading,'دليل المحافظات السورية الأربع عشرة');
+             await evaluate(`document.querySelector('#langBtn').click()`);
+             view=await evaluate(state);
+           }
+           assert.equal(view.saved,'en');assert.equal(view.lang,'en');assert.equal(view.dir,'ltr');assert.equal(view.heading,"Guide to Syria's 14 governorates");assert.equal(view.sites,6);assert.equal(view.governorates,14);
+           console.log(phase==='fresh'?'PASS: offline fresh Arabic RTL; 6 sites and 14 governorates; language button switched to English LTR.':'PASS: offline cold relaunch retained English LTR; 6 sites and 14 governorates loaded.');
+          }finally{socket.close();}
+          JS
       - name: Select emulator acceleration on the disposable runner
         id: accel
         shell: bash
@@ -92,4 +149,6 @@ jobs:
           arch: x86_64
           profile: pixel_2
           emulator-options: -no-window -gpu swiftshader -no-snapshot -no-audio -no-boot-anim -no-metrics ${{ steps.accel.outputs.options }}
-          script: bash "$RUNNER_TEMP/p62-side-by-side.sh" "$RUNNER_TEMP/syria-guide-check/legacy.apk" "$RUNNER_TEMP/syria-guide-check/android/app/build/outputs/apk/debug/app-debug.apk"
+          script: |
+            bash "$RUNNER_TEMP/p62-side-by-side.sh" "$RUNNER_TEMP/syria-guide-check/legacy.apk" "$RUNNER_TEMP/syria-guide-check/android/app/build/outputs/apk/debug/app-debug.apk"
+            bash "$RUNNER_TEMP/p62-offline.sh"
