@@ -24,7 +24,16 @@ jobs:
             adb install -r p62/lt2.apk || (sleep 10 && adb install -r p62/lt2.apk)
             adb shell pm clear com.anas379110.syriaguide.testonly
             adb shell am start -n com.anas379110.syriaguide.testonly/.MainActivity
-            sleep 40
+            for i in 1 2 3 4 5 6; do
+              adb shell uiautomator dump /sdcard/ui.xml >/dev/null
+              if adb shell cat /sdcard/ui.xml | grep -q "isn't responding"; then
+                echo "ANR dialog present, tapping Wait"
+                adb shell input tap 85 350
+                sleep 8
+              else
+                break
+              fi
+            done
             adb shell uiautomator dump /sdcard/ui.xml
             adb shell cat /sdcard/ui.xml | head -c 3000
             adb exec-out screencap -p > diag-before.png
