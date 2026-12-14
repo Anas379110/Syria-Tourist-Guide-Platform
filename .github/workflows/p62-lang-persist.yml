@@ -10,19 +10,32 @@ jobs:
       ANDROID_I_WANT_MY_TCG: 'yes'
     steps:
       - uses: actions/checkout@v4
-      - name: Runner capabilities
-        run: |
-          nproc; ls -l /dev/kvm 2>&1 || true
       - name: Run language persistence test on Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 30
           arch: x86_64
-          target: default
+          target: google_apis
           force-avd-creation: true
           script: |
             adb wait-for-device
             adb install -r p62/app-debug.apk
             adb install -r p62/lt2.apk
+            adb shell pm clear com.anas379110.syriaguide.testonly
+            adb shell am start -n com.anas379110.syriaguide.testonly/.MainActivity
+            sleep 45
+            adb shell uiautomator dump /sdcard/ui.xml
+            adb shell cat /sdcard/ui.xml | head -c 3000
+            adb exec-out screencap -p > diag-before.png
+            adb logcat -d -t 400 > logcat.txt || true
+            grep -iE 'syriaguide|chromium|webview|FATAL|AndroidRuntime' logcat.txt | tail -40 || true
             adb shell am instrument -w lt.langtest/lt.LangPersistTest
-            adb shell sleep 2
+            adb exec-out screencap -p > diag-after.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p62-diag
+          path: |
+            diag-before.png
+            diag-after.png
+            logcat.txt
