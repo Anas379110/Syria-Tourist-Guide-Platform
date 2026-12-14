@@ -5,14 +5,19 @@ on:
   workflow_dispatch:
 jobs:
   langtest:
-    runs-on: macos-14
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_I_WANT_MY_TCG: 'yes'
     steps:
       - uses: actions/checkout@v4
+      - name: Runner capabilities
+        run: |
+          nproc; ls -l /dev/kvm 2>&1 || true
       - name: Run language persistence test on Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 33
-          arch: arm64-v8a
+          api-level: 30
+          arch: x86_64
           target: default
           force-avd-creation: true
           script: |
