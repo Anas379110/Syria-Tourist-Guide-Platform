@@ -1,0 +1,28 @@
+name: p62-lang-persist
+on:
+  push:
+    branches: [p62-emulator-test]
+  workflow_dispatch:
+jobs:
+  langtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '17'
+      - name: Run language persistence test on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          target: default
+          force-avd-creation: true
+          script: |
+            adb wait-for-device
+            adb install -r p62/app-debug.apk
+            adb install -r p62/lt2.apk
+            adb shell am instrument -w lt.langtest/lt.LangPersistTest
+            adb shell sleep 2
