@@ -15,15 +15,16 @@ jobs:
         with:
           api-level: 30
           arch: x86_64
-          target: google_apis
+          target: default
           force-avd-creation: true
           script: |
             adb wait-for-device
-            adb install -r p62/app-debug.apk
-            adb install -r p62/lt2.apk
+            sleep 20
+            adb install -r p62/app-debug.apk || (sleep 20 && adb install -r p62/app-debug.apk)
+            adb install -r p62/lt2.apk || (sleep 10 && adb install -r p62/lt2.apk)
             adb shell pm clear com.anas379110.syriaguide.testonly
             adb shell am start -n com.anas379110.syriaguide.testonly/.MainActivity
-            sleep 45
+            sleep 40
             adb shell uiautomator dump /sdcard/ui.xml
             adb shell cat /sdcard/ui.xml | head -c 3000
             adb exec-out screencap -p > diag-before.png
